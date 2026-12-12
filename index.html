@@ -1,490 +1,169 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EVAN | Official Music Profile</title>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2773977697009021"
-     crossorigin="anonymous"></script>
-  <style>
-    /* 1. CSS VARIABLES & SYSTEM RESET */
-    :root {
-      --bg-gradient: linear-gradient(135deg, #090d0a 0%, #111612 100%);
-      --glass-bg: rgba(255, 255, 255, 0.03);
-      --glass-border: rgba(255, 255, 255, 0.06);
-      --glass-glow: rgba(57, 255, 20, 0.15);
-      --accent-neon: #39ff14; /* Sapo accent green */
-      --accent-muted: #24aa0e;
-      --text-main: #ffffff;
-      --text-muted: #a2b0a6;
-      --font-stack: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background: var(--bg-gradient);
-      background-attachment: fixed;
-      color: var(--text-main);
-      font-family: var(--font-stack);
-      min-height: 100vh;
-      overflow-x: hidden;
-      line-height: 1.6;
-    }
-
-    /* 2. BACKGROUND AMBIENT ORBS */
-    .ambient-glow {
-      position: fixed;
-      width: 400px;
-      height: 400px;
-      background: radial-gradient(circle, var(--glass-glow) 0%, rgba(0,0,0,0) 70%);
-      top: -100px;
-      right: -100px;
-      z-index: -1;
-      pointer-events: none;
-    }
-
-    .ambient-glow-2 {
-      position: fixed;
-      width: 500px;
-      height: 500px;
-      background: radial-gradient(circle, rgba(36, 170, 14, 0.08) 0%, rgba(0,0,0,0) 70%);
-      bottom: -150px;
-      left: -150px;
-      z-index: -1;
-      pointer-events: none;
-    }
-
-    /* 3. GLASSMORPHISM UTILITIES */
-    .glass-panel {
-      background: var(--glass-bg);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--glass-border);
-      border-radius: 24px;
-      padding: 2.5rem;
-      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-    }
-
-    /* 4. LAYOUT CONTAINERS */
-    .container {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 2rem;
-    }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 2rem 0;
-      margin-bottom: 3rem;
-    }
-
-    .logo {
-      font-size: 1.8rem;
-      font-weight: 900;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      color: var(--text-main);
-    }
-
-    .nav-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-      margin-left: 2rem;
-      font-weight: 500;
-      font-size: 0.95rem;
-      letter-spacing: 1px;
-      transition: color 0.3s ease;
-    }
-
-    .nav-links a:hover {
-      color: var(--accent-neon);
-    }
-
-    section {
-      margin-bottom: 5rem;
-    }
-
-    /* 5. HERO / SPOTLIGHT (SAPO EP) */
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3rem;
-      align-items: center;
-    }
-
-    .badge {
-      display: inline-block;
-      background: rgba(57, 255, 20, 0.1);
-      border: 1px solid var(--accent-neon);
-      color: var(--accent-neon);
-      padding: 0.4rem 1rem;
-      border-radius: 50px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin-bottom: 1.5rem;
-    }
-
-    .hero-text h1 {
-      font-size: 3.5rem;
-      font-weight: 800;
-      line-height: 1.1;
-      margin-bottom: 1rem;
-      letter-spacing: -1px;
-    }
-
-    .hero-text p {
-      color: var(--text-muted);
-      font-size: 1.1rem;
-      margin-bottom: 2rem;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      background: var(--text-main);
-      color: #000;
-      padding: 0.8rem 2rem;
-      border-radius: 50px;
-      text-decoration: none;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 20px rgba(57, 255, 20, 0.2);
-    }
-
-    .btn-secondary {
-      background: transparent;
-      border: 1px solid var(--glass-border);
-      color: var(--text-main);
-      margin-left: 1rem;
-    }
-
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.05);
-      border-color: var(--text-muted);
-      box-shadow: none;
-    }
-
-    /* Fake vinyl/artwork stack graphic */
-    .artwork-wrapper {
-      position: relative;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .artwork-frame {
-      width: 100%;
-      aspect-ratio: 1;
-      max-width: 380px;
-      background: linear-gradient(45deg, #1e2920, #0c100d);
-      border-radius: 16px;
-      border: 1px solid var(--glass-border);
-      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 2rem;
-      position: relative;
-      overflow: hidden;
-    }
-
-    /* Decorative green blur behind the artwork */
-    .artwork-frame::before {
-      content: '';
-      position: absolute;
-      width: 150px;
-      height: 150px;
-      background: var(--accent-neon);
-      filter: blur(80px);
-      opacity: 0.3;
-      z-index: 0;
-    }
-
-    .artwork-title {
-      font-size: 4rem;
-      font-weight: 900;
-      letter-spacing: 6px;
-      z-index: 1;
-      color: var(--text-main);
-      text-shadow: 0 0 30px rgba(57, 255, 20, 0.4);
-    }
-
-    .artwork-sub {
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 4px;
-      color: var(--accent-neon);
-      z-index: 1;
-      margin-top: 0.5rem;
-    }
-
-    /* 6. EMBED SECTION */
-    .section-title {
-      font-size: 1.8rem;
-      font-weight: 700;
-      margin-bottom: 2rem;
-      letter-spacing: -0.5px;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .section-title::after {
-      content: '';
-      flex-grow: 1;
-      height: 1px;
-      background: var(--glass-border);
-    }
-
-    /* 7. DISC RELEASES LIST */
-    .discog-list {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .discog-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1.2rem 1.5rem;
-      border-radius: 14px;
-      background: rgba(255,255,255,0.01);
-      border: 1px solid rgba(255,255,255,0.03);
-      transition: background 0.3s ease, border-color 0.3s ease;
-    }
-
-    .discog-item:hover {
-      background: rgba(255, 255, 255, 0.03);
-      border-color: rgba(57, 255, 20, 0.2);
-    }
-
-    .track-meta h4 {
-      font-size: 1.1rem;
-      font-weight: 600;
-    }
-
-    .track-meta p {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    .track-type {
-      font-size: 0.8rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--text-muted);
-      background: rgba(255,255,255,0.05);
-      padding: 0.2rem 0.6rem;
-      border-radius: 4px;
-    }
-
-    .discog-item.active .track-type {
-      color: var(--accent-neon);
-      background: rgba(57, 255, 20, 0.1);
-    }
-
-    /* 8. BIO SECTION */
-    .bio-content p {
-      color: var(--text-muted);
-      font-size: 1.1rem;
-      margin-bottom: 1.5rem;
-    }
-
-    /* 9. FOOTER / CONTACT */
-    footer {
-      text-align: center;
-      padding: 4rem 0 2rem;
-      border-top: 1px solid var(--glass-border);
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
-
-    .footer-links {
-      margin-bottom: 1.5rem;
-    }
-
-    .footer-links a {
-      color: var(--text-main);
-      text-decoration: none;
-      margin: 0 1rem;
-      transition: color 0.2s ease;
-    }
-
-    .footer-links a:hover {
-      color: var(--accent-neon);
-    }
-
-    /* 10. RESPONSIVE DESIGN */
-    @media (max-width: 768px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-        text-align: center;
-        gap: 2rem;
-      }
-      .artwork-wrapper {
-        order: -1; /* Puts album cover on top on mobile screens */
-      }
-      .hero-text h1 {
-        font-size: 2.5rem;
-      }
-      header {
-        flex-direction: column;
-        gap: 1.5rem;
-      }
-      .nav-links a {
-        margin: 0 1rem;
-      }
-      .btn-secondary {
-        margin-left: 0;
-        margin-top: 1rem;
-        display: flex;
-        justify-content: center;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evan Sergi — ComputerWare</title>
+<meta name="description" content="Evan Sergi (ComputerWare): browser games, full-stack sites, automation, Minecraft plugins and Android apps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09090b;--panel:rgba(255,255,255,.035);--line:rgba(255,255,255,.09);--tx:#f4f4f5;--mut:#a1a1aa;--a:#22d3ee;--b:#818cf8;--ok:#34d399;--sans:Inter,system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+nav{position:fixed;inset:0 0 auto;z-index:20;backdrop-filter:blur(14px);background:rgba(9,9,11,.7);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+.logo{font:500 14px var(--mono)}.logo b{color:var(--a)}
+nav ul{display:flex;gap:26px;list-style:none;font-size:14px;color:var(--mut)}
+nav ul a:hover{color:var(--tx)}
+@media(max-width:640px){nav ul{display:none}}
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;padding:110px 0 70px;overflow:hidden}
+#grid{position:absolute;inset:0;width:100%;height:100%}
+.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,transparent 20%,var(--bg) 78%);pointer-events:none}
+.hero .wrap{position:relative;z-index:2}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border:1px solid rgba(52,211,153,.35);border-radius:99px;background:rgba(52,211,153,.08);font:500 13px var(--mono);color:var(--ok)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(52,211,153,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+h1{font-size:clamp(2.6rem,7.4vw,5.6rem);line-height:1.02;letter-spacing:-.045em;font-weight:800;margin:26px 0 22px;max-width:15ch}
+h1 span{background:linear-gradient(95deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:56ch;color:var(--mut);font-size:1.15rem}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;padding:12px 22px;border-radius:10px;font-weight:600;font-size:15px;border:1px solid var(--line);background:var(--panel);cursor:pointer;color:var(--tx);font-family:inherit;transition:.2s}
+.btn:hover{border-color:rgba(255,255,255,.28);transform:translateY(-1px)}
+.btn.p{background:linear-gradient(95deg,var(--a),var(--b));color:#06060a;border:0}
+.btn.p:hover{box-shadow:0 8px 30px -6px rgba(99,102,241,.7)}
+.strip{display:flex;flex-wrap:wrap;gap:22px;margin-top:54px;font:400 13px var(--mono);color:var(--mut)}
+.strip i{font-style:normal;color:var(--tx)}
+section{padding:96px 0}
+.head{margin-bottom:40px}
+h2{font-size:clamp(1.8rem,4vw,2.7rem);letter-spacing:-.035em;line-height:1.1}
+.head p{color:var(--mut);margin-top:10px;max-width:58ch}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.card{position:relative;padding:26px;border-radius:18px;border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(10px);overflow:hidden;transition:transform .15s,border-color .3s;transform-style:preserve-3d;--mx:50%;--my:50%}
+.card:before{content:"";position:absolute;inset:0;background:radial-gradient(360px circle at var(--mx) var(--my),rgba(129,140,248,.17),transparent 60%);opacity:0;transition:.3s;pointer-events:none}
+.card:hover{border-color:rgba(129,140,248,.45)}.card:hover:before{opacity:1}
+.card h3{font-size:1.25rem;letter-spacing:-.02em;margin:14px 0 8px}
+.card p{color:var(--mut);font-size:.95rem}
+.ic{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--a)}
+.ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.b1{grid-column:span 4}.b2{grid-column:span 2}.b3{grid-column:span 2}.b4{grid-column:span 2}.b5{grid-column:span 2}
+.pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.pill{font:400 12px var(--mono);padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:#d4d4d8;background:rgba(255,255,255,.03)}
+.projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.shot{aspect-ratio:16/9;border-radius:12px;border:1px dashed rgba(255,255,255,.14);display:grid;place-items:center;font:12px var(--mono);color:#71717a;margin-bottom:18px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.02) 0 10px,transparent 10px 20px)}
+.links{display:flex;gap:16px;margin-top:18px;font-size:14px;font-weight:500}
+.links a{color:var(--a)}.links a:hover{text-decoration:underline}.links .off{color:#52525b;cursor:default}
+.est{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}
+@media(max-width:860px){.est{grid-template-columns:1fr}.b1,.b2,.b3,.b4,.b5{grid-column:span 6}}
+@media(min-width:861px) and (max-width:1000px){.b2,.b3,.b4,.b5{grid-column:span 3}.b5{grid-column:span 6}}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 22px}
+.chip{padding:9px 16px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--mut);cursor:pointer;font:500 14px var(--sans);transition:.2s}
+.chip:hover{color:var(--tx)}.chip[aria-pressed=true]{color:#06060a;background:var(--a);border-color:var(--a)}
+label{display:block;font-size:13px;color:var(--mut);margin:14px 0 6px}
+select,textarea{width:100%;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--tx);font:15px var(--sans)}
+textarea{min-height:92px;resize:vertical}
+pre{white-space:pre-wrap;font:400 13.5px/1.7 var(--mono);color:#d4d4d8;min-height:210px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+footer{border-top:1px solid var(--line);padding:34px 0;color:#71717a;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
+<nav><div class="wrap"><a class="logo" href="#top"><b>~/</b>computerware</a>
+<ul><li><a href="#build">What I build</a></li><li><a href="#work">Projects</a></li><li><a href="#hire">Hire me</a></li><li><a href="https://github.com/ComputerWare" target="_blank" rel="noopener">GitHub</a></li></ul></div></nav>
 
-  <!-- Ambient Glow Effects -->
-  <div class="ambient-glow"></div>
-  <div class="ambient-glow-2"></div>
+<header class="hero" id="top">
+<canvas id="grid" aria-hidden="true"></canvas>
+<div class="wrap">
+<span class="badge"><span class="dot"></span>Available for freelance / quick builds</span>
+<h1>I build games, tools and apps that <span>ship.</span></h1>
+<p class="lead">Evan Sergi, a.k.a. ComputerWare. Browser games with custom physics, fast full-stack sites, automation, Minecraft plugins and Android apps, built end to end.</p>
+<div class="cta"><a class="btn p" href="#work">View projects</a><a class="btn" href="#hire">Hire me</a></div>
+<div class="strip"><span>Languages: <i>English / Русский</i></span><span>Also: <i>video editing in DaVinci Resolve</i></span><span>Studio: <i>Apex Web Systems</i></span></div>
+</div>
+</header>
 
-  <div class="container">
-    
-    <!-- HEADER NAV -->
-    <header>
-      <div class="logo">EVAN</div>
-      <nav class="nav-links">
-        <a href="#music">Music</a>
-        <a href="#about">About</a>
-        <a href="#contact">Connect</a>
-      </nav>
-    </header>
+<section id="build"><div class="wrap">
+<div class="head rv"><h2>What I build</h2><p>Five things I do well, each with the stack I reach for.</p></div>
+<div class="bento">
+<article class="card b1 rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 12h4M8 10v4M15 13h.01M18 11h.01"/><rect x="2" y="6" width="20" height="12" rx="5"/></svg></div><h3>3D &amp; 2D browser games</h3><p>Custom physics, movement, combat and interactive WebGL scenes. No engine bloat: just Three.js or Canvas and a tight game loop.</p><div class="pills"><span class="pill">Three.js</span><span class="pill">WebGL / GLSL</span><span class="pill">HTML5 Canvas</span><span class="pill">WebSockets</span></div></article>
+<article class="card b2 rv"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01"/></svg></div><h3>Full-stack web</h3><p>Fast, responsive apps and small-business sites through Apex Web Systems.</p><div class="pills"><span class="pill">HTML/CSS</span><span class="pill">JavaScript</span><span class="pill">Node.js</span></div></article>
+<article class="card b3 rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="m4 17 6-6-6-6M12 19h8"/></svg></div><h3>Python &amp; Node automation</h3><p>Scrapers, REST API tools, Discord bots and CLI utilities.</p><div class="pills"><span class="pill">Python</span><span class="pill">Node.js</span><span class="pill">REST</span><span class="pill">Discord</span></div></article>
+<article class="card b4 rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3 3 8v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div><h3>Minecraft plugins</h3><p>Combat and item mechanics, custom systems and server tools.</p><div class="pills"><span class="pill">Java</span><span class="pill">Paper / Spigot</span></div></article>
+<article class="card b5 rv"><div class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div><h3>Android apps</h3><p>Clean utility and productivity apps with native UI.</p><div class="pills"><span class="pill">Kotlin</span><span class="pill">Jetpack Compose</span></div></article>
+</div></div></section>
 
-    <main>
-      
-      <!-- HERO / SPOTLIGHT SECTION -->
-      <section class="hero-grid">
-        <div class="hero-text">
-          <span class="badge">Latest Release</span>
-          <h1>SAPO EP</h1>
-          <p>
-            An energetic, experimental drop pushing industrial and modern electronic textures forward. 
-            A heavy, production-focused collaborative project featuring raw sound design and relentless beats.
-          </p>
-          <div class="hero-buttons">
-            <a href="#music" class="btn">Listen Now</a>
-            <a href="#about" class="btn btn-secondary">Read Bio</a>
-          </div>
-        </div>
-        
-        <div class="artwork-wrapper">
-          <!-- Dynamic generated placeholder representing the SAPO visual vibe -->
-          <div class="artwork-frame">
-            <div class="artwork-title">SAPO</div>
-            <div class="artwork-sub">The EP • Out Now</div>
-          </div>
-        </div>
-      </section>
+<section id="work"><div class="wrap">
+<div class="head rv"><h2>Featured projects</h2><p>Playable demos and source. Swap in your own screenshots and live links where marked.</p></div>
+<div class="projects">
+<article class="card rv"><div class="shot">screenshot.png</div><div class="pills" style="margin:0 0 12px"><span class="pill">Three.js</span><span class="pill">GLSL</span></div><h3 style="margin-top:0">Midtown Manhattan explorer</h3><p>First-person walk through Times Square, Fifth Ave and Bryant Park with custom shaders and procedural city detail.</p><div class="links"><a href="#" class="off" title="Add live demo link">Play demo</a><a href="https://github.com/ComputerWare" target="_blank" rel="noopener">Source</a></div></article>
+<article class="card rv"><div class="shot">screenshot.png</div><div class="pills" style="margin:0 0 12px"><span class="pill">Three.js</span><span class="pill">HTML/JS</span></div><h3 style="margin-top:0">X-Wing flight simulator</h3><p>Browser flight sim with models and textures pulled from a Star Wars mod, flight controls and a space backdrop.</p><div class="links"><a href="#" class="off" title="Add live demo link">Play demo</a><a href="https://github.com/ComputerWare" target="_blank" rel="noopener">Source</a></div></article>
+<article class="card rv"><div class="shot">screenshot.png</div><div class="pills" style="margin:0 0 12px"><span class="pill">Java / Paper</span></div><h3 style="margin-top:0">Lightsaber combat plugin</h3><p>Spigot plugin with Force powers, saber crafting and blocking mechanics.</p><div class="links"><a href="#" class="off" title="Add video link">Watch clip</a><a href="https://github.com/ComputerWare" target="_blank" rel="noopener">Source</a></div></article>
+<article class="card rv"><div class="shot">screenshot.png</div><div class="pills" style="margin:0 0 12px"><span class="pill">Kotlin</span><span class="pill">Compose</span></div><h3 style="margin-top:0">Somna: sleep &amp; lucid dream app</h3><p>Android app with generated binaural audio, local storage and a four-tab Compose UI.</p><div class="links"><a href="#" class="off" title="Add store or APK link">Get app</a><a href="https://github.com/ComputerWare" target="_blank" rel="noopener">Source</a></div></article>
+<article class="card rv"><div class="shot">screenshot.png</div><div class="pills" style="margin:0 0 12px"><span class="pill">Python</span><span class="pill">Node.js</span></div><h3 style="margin-top:0">Scrapers &amp; API tools</h3><p>Automation scripts and small REST services that turn messy sources into clean data.</p><div class="links"><a href="#" class="off" title="Add link">Docs</a><a href="https://github.com/ComputerWare" target="_blank" rel="noopener">Source</a></div></article>
+<article class="card rv"><div class="shot">screenshot.png</div><div class="pills" style="margin:0 0 12px"><span class="pill">Node.js</span><span class="pill">JavaScript</span></div><h3 style="margin-top:0">Client sites &amp; storefronts</h3><p>Small-business sites and Stripe-backed stores with an admin dashboard, built under Apex Web Systems.</p><div class="links"><a href="#" class="off" title="Add live site link">Visit site</a><a href="https://github.com/ComputerWare" target="_blank" rel="noopener">Source</a></div></article>
+</div>
+<div class="row"><a class="btn" href="https://github.com/ComputerWare" target="_blank" rel="noopener">All repositories on GitHub</a></div>
+</div></section>
 
-      <!-- AUDIO INTEGRATION / STREAMING PLAYER -->
-      <section id="music">
-        <h2 class="section-title">Stream</h2>
-        <div class="glass-panel" style="padding: 1rem;">
-          <!-- Official Spotify Web Player Embed Widget for Sapo EP -->
-          <iframe 
-            src="https://open.spotify.com/embed/album/62fBYofKL5PfW4jjircaod?utm_source=generator&theme=0" 
-            width="100%" 
-            height="352" 
-            frameBorder="0" 
-            allowfullscreen="" 
-            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
-            loading="lazy"
-            style="border-radius: 12px; display: block;">
-          </iframe>
-        </div>
-      </section>
+<section id="hire"><div class="wrap">
+<div class="head rv"><h2>Scope your build</h2><p>Pick what you need, add a few details and copy a ready-made inquiry to send me.</p></div>
+<div class="est rv">
+<div class="card nt">
+<div class="chips" id="chips">
+<button class="chip" aria-pressed="false">Browser game</button><button class="chip" aria-pressed="false">Website</button><button class="chip" aria-pressed="false">Python bot / script</button><button class="chip" aria-pressed="false">Minecraft plugin</button><button class="chip" aria-pressed="false">Android app</button></div>
+<label for="tl">Timeline</label><select id="tl"><option>Flexible</option><option>Within 1 week</option><option>Within 2–4 weeks</option><option>ASAP</option></select>
+<label for="bd">Budget</label><select id="bd"><option>Not sure yet</option><option>Under $100</option><option>$100–$300</option><option>$300–$1,000</option><option>$1,000+</option></select>
+<label for="dt">Details</label><textarea id="dt" placeholder="What should it do? Any references or deadlines?"></textarea>
+</div>
+<div class="card nt"><pre id="out"></pre>
+<div class="row"><button class="btn p" id="copy">Copy inquiry</button><a class="btn" href="https://github.com/ComputerWare" target="_blank" rel="noopener">Message via GitHub</a></div></div>
+</div></div></section>
 
-      <!-- DISCOGRAPHY TIMELINE INDEX -->
-      <section>
-        <h2 class="section-title">Discography</h2>
-        <div class="discog-list">
-          
-          <div class="discog-item active">
-            <div class="track-meta">
-              <h4>Sapo</h4>
-              <p>2026 • 5 tracks (Collaborative EP)</p>
-            </div>
-            <span class="track-type">Current EP</span>
-          </div>
+<footer><div class="wrap"><span>© <span id="yr"></span> Evan Sergi · ComputerWare</span><span><a href="https://github.com/ComputerWare" target="_blank" rel="noopener">GitHub</a> · <a href="https://computerware.github.io/webdev-bio" target="_blank" rel="noopener">computerware.github.io/webdev-bio</a></span></div></footer>
 
-          <div class="discog-item">
-            <div class="track-meta">
-              <h4>BEGINNINGS</h4>
-              <p>2026 • Album</p>
-            </div>
-            <span class="track-type">LP</span>
-          </div>
-
-          <div class="discog-item">
-            <div class="track-meta">
-              <h4>Bananas in Mexico</h4>
-              <p>Single</p>
-            </div>
-            <span class="track-type">Single</span>
-          </div>
-
-        </div>
-      </section>
-
-      <!-- BIOGRAPHY SECTION -->
-      <section id="about" class="glass-panel">
-        <h2 class="section-title" style="margin-top: 0;">The Project</h2>
-        <div class="bio-content">
-          <p>
-            EVAN is an independent multi-instrumentalist and music producer working out of South Carolina. Blending elements across alternative soundscapes, lo-fi melodic arrangements, and bass-heavy industrial electronics, the project represents a refusal to stay locked in a single genre lane.
-          </p>
-          <p>
-            From the sunny, surf-tinged hooks of early singles to the aggressive synth layers and hard-hitting sample flips found on the 2026 <em>Sapo</em> EP, everything is built from scratch with a heavy focus on production details and distinctive audio textures.
-          </p>
-        </div>
-      </section>
-
-    </main>
-
-    <!-- FOOTER / CONNECT -->
-    <footer id="contact">
-      <div class="footer-links">
-        <a href="https://open.spotify.com/album/62fBYofKL5PfW4jjircaod" target="_blank">Spotify</a>
-        <a href="#">BandLab</a>
-        <a href="#">Contact</a>
-      </div>
-      <p>&copy; 2026 EVAN. All rights reserved.</p>
-    </footer>
-
-  </div>
-
+<script>
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.getElementById('yr').textContent=new Date().getFullYear();
+/* wireframe grid + particles */
+(()=>{const c=document.getElementById('grid'),x=c.getContext('2d');let W,H,dpr,t=0,vis=true,mx=0;
+const P=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),z:Math.random(),v:Math.random()*.0004+.0001}));
+function rs(){dpr=Math.min(devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+rs();addEventListener('resize',rs);
+addEventListener('pointermove',e=>{mx=(e.clientX/innerWidth-.5)});
+new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!RM)loop()}).observe(c);
+function draw(){x.clearRect(0,0,W,H);const hz=H*.46,vx=W/2+mx*60;
+x.lineWidth=1;
+for(let i=0;i<14;i++){const p=((i+t)%14)/14,y=hz+Math.pow(p,2.2)*(H-hz);x.strokeStyle=`rgba(99,102,241,${.05+p*.35})`;x.beginPath();x.moveTo(0,y);x.lineTo(W,y);x.stroke()}
+for(let i=-14;i<=14;i++){const bx=vx+i*(W/9);x.strokeStyle=`rgba(34,211,238,${.07+.2*(1-Math.abs(i)/14)})`;x.beginPath();x.moveTo(vx+i*14,hz);x.lineTo(bx,H);x.stroke()}
+for(const p of P){p.y-=p.v*(1+p.z);if(p.y<0){p.y=1;p.x=Math.random()}const s=.6+p.z*1.8;x.fillStyle=`rgba(165,180,252,${.25+p.z*.5})`;x.beginPath();x.arc(p.x*W+mx*40*p.z,p.y*H,s,0,7);x.fill()}
+t+=.012}
+function loop(){if(!vis)return;draw();requestAnimationFrame(loop)}
+RM?draw():loop()})();
+/* spotlight + tilt */
+document.querySelectorAll('.card').forEach(el=>{
+el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;el.style.setProperty('--mx',px+'px');el.style.setProperty('--my',py+'px');
+if(!RM&&!el.classList.contains('nt'))el.style.transform=`perspective(900px) rotateX(${((py/r.height)-.5)*-5}deg) rotateY(${((px/r.width)-.5)*5}deg)`});
+el.addEventListener('pointerleave',()=>{el.style.transform=''})});
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+/* estimator */
+const chips=[...document.querySelectorAll('.chip')],out=document.getElementById('out'),tl=document.getElementById('tl'),bd=document.getElementById('bd'),dt=document.getElementById('dt');
+function build(){const sel=chips.filter(c=>c.getAttribute('aria-pressed')==='true').map(c=>c.textContent);
+out.textContent=`Hi Evan,\n\nI'd like to hire you to build:\n${sel.length?sel.map(s=>'  • '+s).join('\n'):'  • (pick what you need on the left)'}\n\nTimeline: ${tl.value}\nBudget: ${bd.value}\n\nDetails:\n${dt.value.trim()||'(add a short description)'}\n\nThanks!`}
+chips.forEach(c=>c.addEventListener('click',()=>{c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!=='true');build()}));
+[tl,bd,dt].forEach(e=>e.addEventListener('input',build));build();
+document.getElementById('copy').addEventListener('click',async e=>{const b=e.currentTarget;
+try{await navigator.clipboard.writeText(out.textContent)}catch(_){const r=document.createRange();r.selectNodeContents(out);const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges()}
+b.textContent='Copied';setTimeout(()=>b.textContent='Copy inquiry',1800)});
+</script>
 </body>
 </html>
